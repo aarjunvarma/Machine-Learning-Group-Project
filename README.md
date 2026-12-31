@@ -13,14 +13,14 @@ The school version used diagnosis columns as inputs, and also used them to corre
 
 `Scripts/train_without_diagnosis.py` takes the survey's own answer as the label, drops the 1,985 rows answering `UNKNOWN`, and removes `Serious Mental Illness`, `Principal Diagnosis Class` and `Additional Diagnosis Class`. Only 2.9% of the remaining rows answer `NO`, so the scores below treat `NO` as the class to find.
 
-Test set of 38,824 rows. Model and threshold were chosen on a separate validation set.
+Test set of 38,824 rows. Model and threshold were chosen on a separate validation set. The "with diagnosis columns" row is a rerun on this split with the raw label, not the score published by the school project.
 
 | Inputs | ROC-AUC | Balanced accuracy | Precision (`NO`) | Recall (`NO`) | Accuracy |
 |---|---:|---:|---:|---:|---:|
 | Always answer `YES` | 0.500 | 0.500 | 0.000 | 0.000 | 0.971 |
 | With diagnosis columns (logistic regression) | 0.987 | 0.977 | 0.397 | 0.998 | 0.956 |
 | **Without diagnosis columns (random forest)** | **0.851** | **0.766** | **0.078** | **0.821** | **0.715** |
-| Also without other condition columns (random forest) | 0.847 | 0.761 | 0.080 | 0.793 | 0.731 |
+| Also without substance, developmental and dementia columns (random forest) | 0.847 | 0.761 | 0.080 | 0.793 | 0.731 |
 
 What this means:
 - The honest model finds 82% of the `NO` rows, but only 8 in 100 of its `NO` predictions are right. It is weak.

@@ -86,7 +86,7 @@ def main():
     report("always YES", y_test, dummy.predict(test), dummy.predict_proba(test)[:, 1])
 
     for label, columns in [("with diagnosis columns", everything), ("without diagnosis columns", clean),
-                           ("without any condition columns", strict)]:
+                           ("also without substance, developmental, dementia columns", strict)]:
         name, pipeline, threshold = fit_best(columns, train, valid, y_train, y_valid)
         probability = pipeline.predict_proba(test)[:, 1]
         report(label, y_test, probability > threshold, probability)
