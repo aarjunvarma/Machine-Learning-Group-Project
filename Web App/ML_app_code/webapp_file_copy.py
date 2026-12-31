@@ -1,5 +1,6 @@
 import pandas as pd
 import pickle
+from pathlib import Path
 import streamlit as st
 import numpy as np
 
@@ -14,7 +15,7 @@ st.sidebar.header("Upload CSV File")
 uploaded_file = st.sidebar.file_uploader("Upload your input CSV file", type=["csv"])
 
 # ✅ Charger le modèle Random Forest
-with open("C:/Users/nirus/Documents/ML_app_2/ment_ill_clf.pkl", "rb") as f:
+with open(Path(__file__).with_name("ment_ill_clf.pkl"), "rb") as f:
     rf_model = pickle.load(f)
 
 
